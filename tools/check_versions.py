@@ -8,7 +8,7 @@ Run from the repository root.
 import re, subprocess, sys
 from pathlib import Path
 
-REPO = "23friday/tampermonkey-scripts"
+REPO = "friday23/tampermonkey-scripts"
 base = sys.argv[1] if len(sys.argv) > 1 else "main"
 
 

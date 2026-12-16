@@ -7,7 +7,7 @@ One folder per script under `scripts/`.
 
 | Script | What it does | Install |
 |---|---|---|
-| [Bunnings cart export](scripts/bunnings-cart-export/) | Exports the cart to CSV, or a printable pick list with pictures, aisle, bay and stock | [Install](https://raw.githubusercontent.com/23friday/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js) |
+| [Bunnings cart export](scripts/bunnings-cart-export/) | Exports the cart to CSV, or a printable pick list with pictures, aisle, bay and stock | [Install](https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js) |
 
 With Tampermonkey installed, clicking an Install link opens its install page.
 Installed scripts check `main` for a higher `@version` and update themselves.

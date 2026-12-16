@@ -1,6 +1,6 @@
 # Tampermonkey scripts: project instructions
 
-Public GitHub repo `23friday/tampermonkey-scripts`, default branch `main`.
+Public GitHub repo `friday23/tampermonkey-scripts`, default branch `main`.
 Each folder under `scripts/` is one userscript. Installed copies auto-update from `main`
 using `@updateURL`/`@downloadURL`, so **whatever reaches `main` is live in the user's browsers.**
 
@@ -17,7 +17,7 @@ using `@updateURL`/`@downloadURL`, so **whatever reaches `main` is live in the u
 1. **Never push, merge to `main`, or tag unless the user asks for a release**, and then only after the confirmation step in the skill. Normal work ends with a commit on a branch.
 2. **Always bump `@version`** when script code changes (fix = patch, feature = minor, breaking = major), or Tampermonkey will not update. Add a matching `## <version>` entry to the script's `CHANGELOG.md`.
 3. **Public repo hygiene.** Saved pages in `tests/fixtures/` must have scripts removed and no names, addresses, emails, account or order details, or tokens. Check before committing; history is permanent.
-4. Keep `@updateURL` and `@downloadURL` as `https://raw.githubusercontent.com/23friday/tampermonkey-scripts/main/scripts/<name>/<name>.user.js`.
+4. Keep `@updateURL` and `@downloadURL` as `https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/<name>/<name>.user.js`.
 5. Scripts stay self-contained: a single `.user.js`, no build step, no external network calls unless the script's purpose requires them.
 6. Site-specific selectors (such as `data-locator` attributes) are fragile. Prefer stable attributes, and say in the README what each script depends on.
 7. Tests use saved pages, not the live site. A passing test does not prove the live site still works, so tell the user to try the script on the real site before release.
