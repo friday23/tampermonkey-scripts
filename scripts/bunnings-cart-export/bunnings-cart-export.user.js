@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Bunnings Cart Export to CSV
 // @namespace    bunnings-cart-export
-// @version      1.1.1
-// @updateURL    https://raw.githubusercontent.com/23friday/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js
-// @downloadURL  https://raw.githubusercontent.com/23friday/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js
+// @version      1.1.2
+// @updateURL    https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js
+// @downloadURL  https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js
 // @description  Export or print the cart, with aisle, bay and stock status, as a pick list
 // @match        https://www.bunnings.com.au/*
 // @noframes

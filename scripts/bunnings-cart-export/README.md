@@ -9,7 +9,7 @@ Adds two buttons, **Export CSV** and **Print list**, whenever cart items are on 
 
 ## Install
 
-[Install from GitHub](https://raw.githubusercontent.com/23friday/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js)
+[Install from GitHub](https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js)
 
 ## Use
 
