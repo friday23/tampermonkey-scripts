@@ -18,6 +18,7 @@ Follow the phases in order. Phases 1 to 4 end with a commit on a branch. Phase 5
 - Commit the files as found on `main` as the baseline. Do not edit or bump versions in the bootstrap commit.
 - Every change after the bootstrap must bump `@version` above the version in the bootstrap commit, even if that version was never released. The version guard compares against `main`, so the first change on a fresh repo always needs a bump.
 - Changelog entries for versions that predate the git history cannot be derived from a diff: ask the user what changed instead of guessing (see phase 2).
+- Never push a non-`main` branch to the remote before `main`'s first push. GitHub makes the first pushed branch the default; pushing `main` first keeps the default branch correct.
 
 ## 1. Prepare
 
@@ -54,13 +55,15 @@ Pushing to `main` updates every installed copy, and a public repo cannot be quie
 1. Confirm the branch has been tried on the live site. If the user has not said so, ask.
 2. Re-run the tests and `python tools/check_versions.py main`. Stop on any failure. Tests may be skipped only with the user's explicit waiver; say in the confirmation below that tests were skipped.
 3. Run `git diff main --stat` and read `git diff main` for personal data in fixtures or text. Stop if anything looks personal.
-4. **Ask for confirmation**, showing: script name, old and new version, the commit list, whether tests were skipped, and the exact commands that will run. Wait for an explicit yes.
+4. **Ask for confirmation**, showing: script name, old and new version, the commit list, whether tests were skipped, and the exact commands that will run (including any remote branch deletions from step 7). Wait for an explicit yes.
 5. After yes:
    - `git checkout main && git pull` — skip the pull if `origin/main` does not exist yet (first push)
    - `git merge --no-ff <branch> -m "<message>"`
    - `git tag <name>/v<version>`
    - `git push origin main <name>/v<version>` — add `-u` on the first push to an empty remote
+   - Verify the default branch: `gh repo view <owner>/<repo> --json defaultBranchRef`. If it is not `main`, fix it: `gh repo edit <owner>/<repo> --default-branch main`.
 6. Tell the user installed scripts pick up the update on Tampermonkey's next check, or immediately via Tampermonkey's script "Check for updates". To roll back, publish the old code under a new higher version; reverting the version number alone does nothing.
+7. Clean up stale remote branches: list `git branch -r`. Delete branches merged into `origin/main` with `git push origin --delete <branch>`. A branch whose last commit message is "Merge pull request #N from <owner>/main" is a reversed PR (`main` merged into the branch, not the other way) — its content is already on `main`, so it is stale too; confirm with `git diff origin/main origin/<branch>` (empty diff = safe to delete). Include any deletions in the confirmation in step 4.
 
 ## Never
 
