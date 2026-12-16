@@ -1,0 +1,34 @@
+# Tampermonkey scripts
+
+Personal [Tampermonkey](https://www.tampermonkey.net/) userscripts, versioned here.
+One folder per script under `scripts/`.
+
+## Scripts
+
+| Script | What it does | Install |
+|---|---|---|
+| [Bunnings cart export](scripts/bunnings-cart-export/) | Exports the cart to CSV, or a printable pick list with pictures, aisle, bay and stock | [Install](https://raw.githubusercontent.com/23friday/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js) |
+
+With Tampermonkey installed, clicking an Install link opens its install page.
+Installed scripts check `main` for a higher `@version` and update themselves.
+
+## Repository layout
+
+```
+scripts/<name>/   script, README, CHANGELOG, tests/, docs/
+templates/        starting point for a new script
+tools/            helper checks (version check)
+.claude/skills/   Claude Code workflow skill
+CLAUDE.md         instructions for Claude Code
+```
+
+## Working on a script
+
+See `CLAUDE.md` and `.claude/skills/userscript-workflow/SKILL.md`.
+In short: branch, change, bump `@version`, update the CHANGELOG, run the tests, commit.
+Merging to `main` publishes the update to every installed copy, so test on the live site first.
+
+## Public repository warning
+
+Everything here is public. Never commit saved pages containing names, addresses,
+account details or tokens, and remember that deleting a file does not remove it from history.
