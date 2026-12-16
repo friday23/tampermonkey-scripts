@@ -25,7 +25,7 @@ CLAUDE.md         instructions for Claude Code
 ## Working on a script
 
 See `CLAUDE.md` and `.claude/skills/userscript-workflow/SKILL.md`.
-In short: branch, change, bump `@version`, update the CHANGELOG, run the tests, commit.
+In short: branch, change, bump `@version`, update the CHANGELOG, run the tests (unless explicitly waived), commit.
 Merging to `main` publishes the update to every installed copy, so test on the live site first.
 
 ## Public repository warning

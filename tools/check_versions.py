@@ -2,13 +2,16 @@
 """Fail if a userscript changed relative to a base branch without a higher @version,
 or if its CHANGELOG lacks that version, or its update URLs point at the wrong path.
 
+The expected update URL is built from the origin remote, so a renamed or moved repo
+is caught even if this file's fallback constant goes stale.
+
 Usage: python tools/check_versions.py [base-ref]   (default: main)
 Run from the repository root.
 """
 import re, subprocess, sys
 from pathlib import Path
 
-REPO = "friday23/tampermonkey-scripts"
+BASE_REPO = "friday23/tampermonkey-scripts"  # fallback when no origin remote is configured
 base = sys.argv[1] if len(sys.argv) > 1 else "main"
 
 
@@ -17,10 +20,21 @@ def git(*a):
     return r.returncode, r.stdout
 
 
+def remote_repo():
+    """Return 'owner/repo' from the origin remote (https or ssh), or None."""
+    code, out = git("remote", "get-url", "origin")
+    if code != 0 or not out.strip():
+        return None
+    m = re.search(r"(?:https?://|git@)github\.com[:/]([^/]+)/([^/.]+?)(?:\.git)?/?$", out.strip())
+    return f"{m.group(1)}/{m.group(2)}" if m else None
+
+
 def version_of(text):
     m = re.search(r"@version\s+([\d.]+)", text)
     return tuple(int(x) for x in m.group(1).split(".")) if m else None
 
+
+repo = remote_repo() or BASE_REPO
 
 problems = []
 for f in sorted(Path("scripts").glob("*/*.user.js")):
@@ -30,7 +44,7 @@ for f in sorted(Path("scripts").glob("*/*.user.js")):
         problems.append(f"{f}: no @version")
         continue
     vs = ".".join(map(str, ver))
-    expected = f"https://raw.githubusercontent.com/{REPO}/main/{f.as_posix()}"
+    expected = f"https://raw.githubusercontent.com/{repo}/main/{f.as_posix()}"
     for tag in ("updateURL", "downloadURL"):
         m = re.search(rf"@{tag}\s+(\S+)", text)
         if not m or m.group(1) != expected:
