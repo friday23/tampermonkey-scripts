@@ -10,6 +10,7 @@ One folder per script under `scripts/`.
 | [Bunnings cart export](scripts/bunnings-cart-export/) | Exports the cart to CSV, or a printable pick list with pictures, aisle, bay and stock | [Install](https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/bunnings-cart-export/bunnings-cart-export.user.js) |
 | [Fast800 Recipe Extractor](scripts/fast800-recipe-extractor/) | Extracts Fast800 recipe names and image URLs as CSV/JSON/TXT | [Install](https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/fast800-recipe-extractor/fast800-recipe-extractor.user.js) |
 | [Gumtree campervan saved-search extract](scripts/gumtree-campervan-saved-search-extract/) | Runs every saved search on Gumtree Australia and saves one CSV per search | [Install](https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/gumtree-campervan-saved-search-extract/gumtree-campervan-saved-search-extract.user.js) |
+| [caravancampingsales saved-search extract](scripts/caravancampingsales-saved-search-extract/) | Runs every saved search on caravancampingsales.com.au and saves one CSV per search | [Install](https://raw.githubusercontent.com/friday23/tampermonkey-scripts/main/scripts/caravancampingsales-saved-search-extract/caravancampingsales-saved-search-extract.user.js) |
 
 With Tampermonkey installed, clicking an Install link opens its install page.
 Installed scripts check `main` for a higher `@version` and update themselves.
