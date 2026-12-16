@@ -2,6 +2,10 @@
 
 Newest first. Versions follow semver: fix = patch, new feature = minor, breaking change = major.
 
+## 1.1.1
+- Minor fixes and improvements.
+- Corrected the update/download URLs to the friday23 GitHub repo.
+
 ## 1.1.0
 - Added Print list: A4 pick list with pictures, grouped by aisle.
 - Added `@updateURL` and `@downloadURL` for updates from GitHub.
